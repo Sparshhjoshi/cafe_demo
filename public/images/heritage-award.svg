@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="awardBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1c1510" />
+      <stop offset="100%" stop-color="#080705" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" rx="36" fill="url(#awardBg)" />
+  <circle cx="600" cy="300" r="170" fill="#a57a47" />
+  <circle cx="600" cy="300" r="120" fill="#6e4c2f" />
+  <polygon points="520,380 600,580 680,380" fill="#f1db9f" />
+  <path d="M520 520 Q600 620 680 520" stroke="#e4c58f" stroke-width="16" fill="none" />
+  <text x="600" y="120" text-anchor="middle" fill="#e6d3a1" font-fami  <text x="600" y="120" text-anchor="middle" fill="#e6d3a1" font-fami  <text x="600" y="120" text-anchor="middle" fill="#e6d3a1" font-fami  <text x="600" y="120" text-anchor="middle" fill="#e6d3a1" font-fami  <text x="600" y="120" text-anchor="middle" fill="#e6d3a1" font-fami  <t0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1e1612" />
+      <stop offset="100%" stop-color="#070605" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="720" rx="36" fill="url(#roastBg)" />
+  <rect x="320" y="220" width="560" height="280" rx="28" fill="#3b291e" />
+  <rect x="420" y="240" width="120" height="160" rx="18" fill="#5a3f2b" />
+  <rect x="660" y="240" width="120" height="160" rx="18" fill="#5a3f2b" />
+  <path d="M420 220 H720" stroke="#c08c5f" stroke-width="24" />
+  <path d="M500 180 C520 140 580 140 600 180" stroke="#c7a57f" stroke-width="20" fill="none" />
+  <text x="600" y="640" text-anchor="middle" fill="#d8c29f" font-family="Georgia, serif" font-size="40" font-weight="700">The Great Roastery</text>
+</svg>
