@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useReservation } from '@/context/ReservationContext';
 
 const menuData = {
   'Espresso Drinks': [
@@ -32,6 +33,7 @@ type TabKey = keyof typeof menuData;
 export default function Menu() {
   const [activeTab, setActiveTab] = useState<TabKey>('Espresso Drinks');
   const tabs = Object.keys(menuData) as TabKey[];
+  const { openReservation } = useReservation();
 
   return (
     <div className="bg-[#0e0c0b] text-[#e8e1df] min-h-screen">
@@ -115,12 +117,12 @@ export default function Menu() {
             </p>
             <div className="flex items-center justify-between relative z-10">
               <span className="font-semibold text-[#dcc1b3] text-2xl">₹420</span>
-              <a
-                href="/contact"
+              <button
+                onClick={openReservation}
                 className="btn-primary rounded-full bg-[#dcc1b3]/10 border border-[#dcc1b3]/40 px-7 py-3 text-[#dcc1b3] text-xs uppercase tracking-[0.2em] hover:bg-[#dcc1b3] hover:text-[#0e0c0b] transition-all duration-300"
               >
                 Reserve
-              </a>
+              </button>
             </div>
           </div>
         </div>

@@ -3,6 +3,8 @@ import { Geist, Geist_Mono, Lora } from "next/font/google";
 import Navigation from "@/components/Navigation";
 import Footer from "@/components/Footer";
 import PageEffects from "@/components/PageEffects";
+import { ReservationProvider } from "@/context/ReservationContext";
+import ReservationModal from "@/components/ReservationModal";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -54,15 +56,18 @@ export default function RootLayout({
         />
       </head>
       <body className="min-h-screen flex flex-col bg-[#0e0c0b] text-[#e8e1df] overflow-x-hidden">
-        {/* Custom cursor */}
-        <div className="custom-cursor" />
-        <div className="custom-cursor-ring" />
-        {/* Film grain overlay */}
-        <div className="grain-overlay" />
-        <PageEffects />
-        <Navigation />
-        <main className="flex-grow pt-20">{children}</main>
-        <Footer />
+        <ReservationProvider>
+          {/* Custom cursor */}
+          <div className="custom-cursor" />
+          <div className="custom-cursor-ring" />
+          {/* Film grain overlay */}
+          <div className="grain-overlay" />
+          <PageEffects />
+          <Navigation />
+          <main className="flex-grow pt-20">{children}</main>
+          <Footer />
+          <ReservationModal />
+        </ReservationProvider>
       </body>
     </html>
   );

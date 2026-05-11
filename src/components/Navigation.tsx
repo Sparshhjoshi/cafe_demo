@@ -3,6 +3,7 @@
 import Link from 'next/link';
 import { useState, useEffect } from 'react';
 import { usePathname } from 'next/navigation';
+import { useReservation } from '@/context/ReservationContext';
 
 const navLinks = [
   { href: '/#home', label: 'Home' },
@@ -17,6 +18,7 @@ export default function Navigation() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
+  const { openReservation } = useReservation();
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 60);
@@ -63,12 +65,12 @@ export default function Navigation() {
           })}
 
           {/* Reserve CTA */}
-          <Link
-            href="/contact"
+          <button
+            onClick={openReservation}
             className="btn-primary ml-2 rounded-full border border-[#dcc1b3]/60 bg-[#dcc1b3]/8 px-7 py-2.5 text-[#dcc1b3] uppercase tracking-[0.25em] text-xs hover:bg-[#dcc1b3] hover:text-[#0e0c0b] font-semibold transition-all duration-300"
           >
             Reserve
-          </Link>
+          </button>
         </div>
 
         {/* Mobile Hamburger */}
@@ -102,13 +104,12 @@ export default function Navigation() {
             </Link>
           ))}
           <div className="pt-4">
-            <Link
-              href="/contact"
-              onClick={() => setIsOpen(false)}
-              className="block text-center rounded-full bg-[#dcc1b3] px-8 py-3.5 text-[#0e0c0b] uppercase tracking-[0.25em] text-sm font-semibold hover:bg-[#f0d9b8] transition"
+            <button
+              onClick={() => { setIsOpen(false); openReservation(); }}
+              className="block w-full text-center rounded-full bg-[#dcc1b3] px-8 py-3.5 text-[#0e0c0b] uppercase tracking-[0.25em] text-sm font-semibold hover:bg-[#f0d9b8] transition"
             >
               Reserve a Table
-            </Link>
+            </button>
           </div>
         </div>
       </div>

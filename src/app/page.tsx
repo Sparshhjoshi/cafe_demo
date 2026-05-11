@@ -1,6 +1,9 @@
 'use client';
 
+import { useReservation } from '@/context/ReservationContext';
+
 export default function Home() {
+  const { openReservation } = useReservation();
   return (
     <div className="bg-[#0e0c0b] text-[#e8e1df] min-h-screen">
 
@@ -410,12 +413,12 @@ export default function Home() {
             Whether it's a morning alone or an evening with others, your table awaits — crafted with the same care as every cup we brew.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center pt-2">
-            <a
-              href="/contact"
+            <button
+              onClick={openReservation}
               className="btn-primary rounded-full bg-[#dcc1b3] px-10 py-4 text-[#0e0c0b] font-semibold uppercase tracking-[0.2em] text-sm shadow-[0_0_30px_rgba(220,193,179,0.25)]"
             >
               Reserve Now
-            </a>
+            </button>
             <a
               href="/menu"
               className="rounded-full border border-[#4f4540] px-10 py-4 text-[#c9c1b3] uppercase tracking-[0.2em] text-sm hover:border-[#dcc1b3] hover:text-[#dcc1b3] transition-all duration-300"
